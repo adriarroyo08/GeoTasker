@@ -88,7 +88,7 @@ export const EditTaskModal: React.FC<EditTaskModalProps> = ({ task, isOpen, onCl
               </div>
               
               <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">
-                Radio de alerta: <span className="text-blue-600 dark:text-blue-400 font-bold">{radius} metros</span>
+                Radio de alerta: <span className="text-blue-700 dark:text-blue-300 font-bold">{radius} metros</span>
               </label>
               <input
                 type="range"

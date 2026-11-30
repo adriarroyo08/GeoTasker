@@ -43,7 +43,7 @@ export const TaskList: React.FC<TaskListProps> = ({
             maxLength={100}
             onChange={(e) => setNewTaskInput(e.target.value)}
             placeholder="Ej: Comprar leche en Walmart..."
-            className="flex-1 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder-gray-500 dark:placeholder-gray-400"
+            className="flex-1 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg px-4 py-2 text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder-gray-500 dark:placeholder-gray-300"
             onKeyDown={(e) => e.key === 'Enter' && handleSmartAdd()}
           />
           <button

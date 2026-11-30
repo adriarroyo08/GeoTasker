@@ -25,11 +25,11 @@ export const TaskCard = React.memo(({ task, userLat, userLng, onToggle, onDelete
 
   // Dynamic base classes depending on completion and dark mode
   const baseClasses = task.isCompleted 
-    ? 'bg-gray-100 border-gray-200 opacity-60 dark:bg-gray-800 dark:border-gray-700' 
+    ? 'bg-gray-100 border-gray-200 dark:bg-gray-800 dark:border-gray-700' 
     : 'bg-white border-gray-200 dark:bg-gray-800 dark:border-gray-700';
 
   const textClass = task.isCompleted
-    ? 'line-through text-gray-600 dark:text-gray-400'
+    ? 'line-through text-gray-600 dark:text-gray-300'
     : 'text-gray-800 dark:text-white';
 
   return (
@@ -38,7 +38,7 @@ export const TaskCard = React.memo(({ task, userLat, userLng, onToggle, onDelete
         <div className="flex items-start gap-3 flex-1 min-w-0">
           <button
             onClick={() => onToggle(task.id)}
-            className={`mt-1 transition-colors shrink-0 min-w-[44px] min-h-[44px] flex items-start justify-center pt-1 -ml-2 rounded-lg ${task.isCompleted ? 'text-green-500' : 'text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400'}`}
+            className={`mt-1 transition-colors shrink-0 min-w-[44px] min-h-[44px] flex items-start justify-center pt-1 -ml-2 rounded-lg ${task.isCompleted ? 'text-green-600 dark:text-green-400' : 'text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400'}`}
             aria-label={task.isCompleted ? 'Marcar como pendiente' : 'Marcar como completada'}
           >
             {task.isCompleted ? <CheckCircle size={24} /> : <Circle size={24} />}
@@ -49,25 +49,25 @@ export const TaskCard = React.memo(({ task, userLat, userLng, onToggle, onDelete
               {task.title}
             </h3>
             {task.description && (
-              <p className="text-gray-600 text-sm mt-1 dark:text-gray-400 break-words">{task.description}</p>
+              <p className="text-gray-600 text-sm mt-1 dark:text-gray-300 break-words">{task.description}</p>
             )}
 
             <div className="flex flex-wrap gap-2 mt-3">
               {task.location && (
                 <span className={`inline-flex items-center text-xs font-medium px-2 py-1 rounded-md max-w-full ${
                   task.isCompleted
-                    ? 'text-gray-700 bg-gray-200 dark:bg-gray-700 dark:text-gray-300'
-                    : 'text-blue-600 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-300'
+                    ? 'text-gray-700 bg-gray-200 dark:bg-gray-700 dark:text-gray-200'
+                    : 'text-blue-700 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-300'
                 }`}>
                   <MapPin size={12} className="mr-1 shrink-0" />
                   <span className="truncate max-w-[160px] sm:max-w-none">{task.location.address || 'Ubicación fijada'}</span>
                   {distanceStr && (
-                    <span className="ml-1 opacity-75 shrink-0">
+                    <span className="ml-1 shrink-0">
                       (a {distanceStr})
                     </span>
                   )}
                   {!distanceStr && task.location && (
-                    <span className="ml-1 opacity-75 shrink-0">
+                    <span className="ml-1 shrink-0">
                       (Radio: {task.radius}m)
                     </span>
                   )}
@@ -75,7 +75,7 @@ export const TaskCard = React.memo(({ task, userLat, userLng, onToggle, onDelete
               )}
 
               {task.dueDate && (
-                <span className="inline-flex items-center text-xs font-medium text-orange-600 bg-orange-50 px-2 py-1 rounded-md dark:bg-orange-900/30 dark:text-orange-300">
+                <span className="inline-flex items-center text-xs font-medium text-orange-700 bg-orange-50 px-2 py-1 rounded-md dark:bg-orange-900/30 dark:text-orange-300">
                   <Calendar size={12} className="mr-1 shrink-0" />
                   {new Date(task.dueDate).toLocaleDateString()}
                 </span>
