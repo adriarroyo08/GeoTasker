@@ -108,6 +108,22 @@ describe('TaskCard', () => {
     expect(opacity75Elements.length).toBe(0);
   });
 
+  it('renders the pending task distance with the location chip contrast in both themes', () => {
+    const taskWithLocation: Task = {
+      ...baseTask,
+      location: { lat: 40.4168, lng: -3.7038, address: 'Puerta del Sol' },
+    };
+    render(
+      <TaskCard task={taskWithLocation} userLat={40.4168} userLng={-3.7038} onToggle={mockOnToggle} onDeleteClick={mockOnDeleteClick} onEdit={mockOnEdit} />
+    );
+
+    const distance = screen.getByText('(a 0m)');
+    expect(distance.classList.contains('opacity-75')).toBe(false);
+    expect(Array.from(distance.parentElement?.classList ?? [])).toEqual(expect.arrayContaining([
+      'text-blue-700', 'bg-blue-50', 'dark:text-blue-300', 'dark:bg-blue-900/30',
+    ]));
+  });
+
   it('provides accessible names for completion toggle button in both states', () => {
     const { rerender } = render(
       <TaskCard task={baseTask} onToggle={mockOnToggle} onDeleteClick={mockOnDeleteClick} onEdit={mockOnEdit} />
