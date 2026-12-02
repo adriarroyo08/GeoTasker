@@ -85,6 +85,17 @@ describe('TaskList', () => {
     expect(handleSmartAdd).not.toHaveBeenCalled();
   });
 
+  it('should expose an accessible name on the add button', () => {
+    render(<TaskList {...defaultProps} newTaskInput="" />);
+    expect(screen.getByRole('button', { name: 'Agregar tarea' })).toBeTruthy();
+  });
+
+  it('uses accessible placeholder color with dark:placeholder-gray-300 for AA contrast', () => {
+    const { container } = render(<TaskList {...defaultProps} newTaskInput="" />);
+    const input = container.querySelector('input');
+    expect(input?.className).toContain('dark:placeholder-gray-300');
+  });
+
   it('should call handleSmartAdd when Agregar button is clicked', () => {
     const handleSmartAdd = vi.fn();
     render(<TaskList {...defaultProps} newTaskInput="Some task" handleSmartAdd={handleSmartAdd} />);

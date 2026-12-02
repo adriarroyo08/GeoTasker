@@ -80,13 +80,60 @@ describe('TaskCard', () => {
     expect(mockOnDeleteClick).toHaveBeenCalledWith('1');
   });
 
-  it('renders completed task with line-through styling', () => {
+  it('renders completed task with line-through styling and without opacity-60 to preserve contrast', () => {
     const completedTask: Task = { ...baseTask, isCompleted: true };
     const { container } = render(
       <TaskCard task={completedTask} onToggle={mockOnToggle} onDeleteClick={mockOnDeleteClick} onEdit={mockOnEdit} />
     );
+    const cardRoot = container.firstElementChild;
+    expect(cardRoot?.className).not.toContain('opacity-60');
     const title = container.querySelector('h3');
     expect(title?.className).toContain('line-through');
+    expect(title?.className).toContain('text-gray-600');
+    expect(title?.className).toContain('dark:text-gray-300');
+    const desc = container.querySelector('p');
+    expect(desc?.className).toContain('text-gray-600');
+    expect(desc?.className).toContain('dark:text-gray-300');
+  });
+
+  it('renders pending task location chips without opacity-75 to maintain contrast', () => {
+    const taskWithLocation: Task = {
+      ...baseTask,
+      location: { lat: 40.4168, lng: -3.7038, address: 'Puerta del Sol' }
+    };
+    const { container } = render(
+      <TaskCard task={taskWithLocation} onToggle={mockOnToggle} onDeleteClick={mockOnDeleteClick} onEdit={mockOnEdit} />
+    );
+    const opacity75Elements = container.querySelectorAll('.opacity-75');
+    expect(opacity75Elements.length).toBe(0);
+  });
+
+  it('renders the pending task distance with the location chip contrast in both themes', () => {
+    const taskWithLocation: Task = {
+      ...baseTask,
+      location: { lat: 40.4168, lng: -3.7038, address: 'Puerta del Sol' },
+    };
+    render(
+      <TaskCard task={taskWithLocation} userLat={40.4168} userLng={-3.7038} onToggle={mockOnToggle} onDeleteClick={mockOnDeleteClick} onEdit={mockOnEdit} />
+    );
+
+    const distance = screen.getByText('(a 0m)');
+    expect(distance.classList.contains('opacity-75')).toBe(false);
+    expect(Array.from(distance.parentElement?.classList ?? [])).toEqual(expect.arrayContaining([
+      'text-blue-700', 'bg-blue-50', 'dark:text-blue-300', 'dark:bg-blue-900/30',
+    ]));
+  });
+
+  it('provides accessible names for completion toggle button in both states', () => {
+    const { rerender } = render(
+      <TaskCard task={baseTask} onToggle={mockOnToggle} onDeleteClick={mockOnDeleteClick} onEdit={mockOnEdit} />
+    );
+    expect(screen.getByRole('button', { name: 'Marcar como completada' })).toBeTruthy();
+
+    rerender(
+      <TaskCard task={{ ...baseTask, isCompleted: true }} onToggle={mockOnToggle} onDeleteClick={mockOnDeleteClick} onEdit={mockOnEdit} />
+    );
+    expect(screen.getByRole('button', { name: 'Marcar como pendiente' })).toBeTruthy();
   });
 
   it('renders due date badge when dueDate is provided', () => {

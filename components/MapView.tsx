@@ -96,6 +96,7 @@ const LocateControl: React.FC<{
               : 'bg-white text-gray-700 hover:bg-gray-50'
         }`}
         title="Usar mi ubicación actual"
+        aria-label="Usar mi ubicación actual"
       >
         {loading ? <Loader2 className="animate-spin" size={24} /> : <Locate size={24} />}
         {selectingLocation && <span className="font-medium pr-1">Usar mi ubicación</span>}
@@ -211,7 +212,7 @@ export const MapView: React.FC<MapViewProps> = ({
       )}
 
       {selectingLocation && previewLocation && (
-        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 z-[1000] bg-cyan-600 text-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold pointer-events-none flex items-center gap-2">
+        <div className="absolute top-16 left-1/2 transform -translate-x-1/2 z-[1000] bg-cyan-700 text-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold pointer-events-none flex items-center gap-2">
           <span>Ubicación marcada</span>
           <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
         </div>
